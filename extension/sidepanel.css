@@ -1,0 +1,25 @@
+:root{color-scheme:dark;--bg:#0e0e12;--panel:#16161c;--line:#2a2a35;--text:#ececf1;--muted:#8d8d9e}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:13.5px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+header,footer{background:var(--panel);border-color:var(--line);padding:8px}
+header{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line)}
+.spacer{flex:1}
+#settings{padding:8px;border-bottom:1px solid var(--line);background:var(--panel)}
+main{flex:1;overflow:auto;padding:10px}
+button{font:inherit;color:var(--text);background:#1d1d25;border:1px solid var(--line);border-radius:7px;padding:4px 9px;cursor:pointer}
+button.primary{background:#f0f0f5;color:#000;font-weight:600}button.ghost{background:transparent}
+button:disabled{opacity:.5}
+input,textarea{font:inherit;width:100%;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+textarea{resize:vertical}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.row{display:flex;gap:6px;align-items:center;margin:4px 0}
+.muted{color:var(--muted);font-size:12px}.center{text-align:center;margin-top:30%}
+.hidden{display:none}
+.msg{margin-bottom:12px}.msg.user{background:#1d1d25;border:1px solid var(--line);border-radius:9px;padding:6px 10px;white-space:pre-wrap;word-wrap:break-word}
+.msg.error{color:#ff6b6b}
+.msg pre{background:#0a0a0d;border:1px solid var(--line);border-radius:7px;padding:8px;overflow:auto;position:relative}
+.msg code{font:12px ui-monospace,Menlo,monospace}.msg :not(pre)>code{background:#1d1d25;padding:1px 4px;border-radius:4px}
+.msg p{margin:0 0 6px}.msg a{color:#5b8cff}.copy{position:absolute;top:4px;right:4px;font-size:11px;padding:1px 6px}
+.msg blockquote{border-left:3px solid var(--line);margin:0 0 6px;padding-left:8px;color:var(--muted)}
+.msg td,.msg th{border:1px solid var(--line);padding:2px 6px}.msg table{border-collapse:collapse}

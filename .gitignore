@@ -1,0 +1,40 @@
+# Build output
+app/src-tauri/target/
+target/
+dist/
+build/
+out/
+*.app
+*.dmg
+
+# Dependencies
+node_modules/
+
+# Local state / secrets
+.env
+.env.*
+!.env.example
+*.log
+logs/
+*.pem
+*.key
+
+# Playwright persistent profiles / browser user data
+browser-profile/
+**/browser-profile/
+.grok-overlay/
+user-data/
+user_data/
+playwright-profile/
+playwright/.cache/
+test-results/
+playwright-report/
+
+# Generated test drafts
+*-draft.md
+drafts/
+test-drafts/
+
+# OS / editor
+.DS_Store
+Thumbs.db

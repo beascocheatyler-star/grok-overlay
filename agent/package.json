@@ -1,0 +1,17 @@
+{
+  "name": "grok-page-agent",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Read-only, user-triggered: open a page in a persistent browser profile, read its text, ask Grok to summarize.",
+  "bin": {
+    "grok-page": "./summarize.mjs"
+  },
+  "scripts": {
+    "summarize": "node summarize.mjs",
+    "install-browser": "playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

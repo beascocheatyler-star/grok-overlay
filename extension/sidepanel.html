@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Grok</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <b>Grok</b>
+    <span class="spacer"></span>
+    <button id="open-web" title="Open grok.com">grok.com ↗</button>
+    <button id="toggle-settings" title="Settings">⚙︎</button>
+  </header>
+  <section id="settings" class="hidden">
+    <label>xAI API key <input id="key" type="password" placeholder="xai-…" autocomplete="off" /></label>
+    <label>Model <input id="model" placeholder="grok-4.7" /></label>
+    <div class="row"><button id="save">Save</button><button id="clear" class="ghost">Remove key</button><span id="set-status" class="muted"></span></div>
+    <p class="muted">Stored only in this browser profile (chrome.storage.local) and sent only to api.x.ai. API billing is separate from SuperGrok (console.x.ai).</p>
+  </section>
+  <main id="messages"><p class="muted center">Select text on a page, then click <b>Ask about selection</b>, or ask about the whole page. Nothing from the page is sent until you click.</p></main>
+  <footer>
+    <div class="row">
+      <button id="ask-sel">Ask about selection</button>
+      <button id="ask-page">Ask about this page</button>
+      <button id="new" class="ghost">New</button>
+    </div>
+    <div class="row"><textarea id="input" rows="3" placeholder="Message Grok… (Enter to send)"></textarea><button id="send" class="primary">Send</button></div>
+  </footer>
+  <script src="markdown.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grok Overlay</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header data-tauri-drag-region>
+    <div class="brand" data-tauri-drag-region><span class="dot"></span>Grok <span id="mode-badge" class="badge">overlay</span></div>
+    <nav>
+      <button class="tab active" data-tab="chat">Chat</button>
+      <button class="tab" data-tab="canvas">Canvas</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+    <div class="win">
+      <button id="btn-web" title="Open grok.com in your browser">↗</button>
+      <button id="btn-hide" title="Hide (hotkey brings it back)">✕</button>
+    </div>
+  </header>
+
+  <!-- CHAT -->
+  <section id="tab-chat" class="panel active">
+    <div id="messages"><div class="empty" id="empty">
+      <h2>Ask Grok anything</h2>
+      <p>Press <kbd id="hotkey-hint">⌘G</kbd> anywhere to show or hide this window.</p>
+    </div></div>
+    <div class="composer">
+      <div class="row tools">
+        <button id="btn-clip" class="ghost" title="Paste clipboard text into the message. Nothing is sent until you press Send.">📋 Use clipboard</button>
+        <button id="btn-new" class="ghost">New chat</button>
+        <span id="chat-status" class="muted"></span>
+      </div>
+      <div class="row">
+        <textarea id="input" rows="3" placeholder="Message Grok…  (Enter to send, Shift+Enter for newline)"></textarea>
+        <button id="btn-send" class="primary">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANVAS -->
+  <section id="tab-canvas" class="panel">
+    <div class="scroll">
+      <p class="note">Read-only study helper. It reads your courses and assignments so Grok can explain, outline, quiz you, or review <b>your own</b> draft. It never submits anything.</p>
+      <div class="row">
+        <select id="course-select"><option value="">All courses (planner)</option></select>
+        <button id="btn-courses">Load courses</button>
+        <button id="btn-upcoming" class="primary">Upcoming</button>
+      </div>
+      <div id="canvas-status" class="muted"></div>
+      <ul id="upcoming-list" class="list"></ul>
+      <div id="assignment" class="card hidden">
+        <h3 id="a-title"></h3>
+        <div id="a-meta" class="muted"></div>
+        <div id="a-body" class="a-body"></div>
+        <div class="row wrap">
+          <button data-study="explain">Explain it</button>
+          <button data-study="outline">Outline an approach</button>
+          <button data-study="quiz">Quiz me</button>
+          <button data-study="review">Review my draft</button>
+          <button id="btn-open-canvas" class="ghost">Open in Canvas ↗</button>
+        </div>
+        <textarea id="draft" class="hidden" rows="6" placeholder="Paste YOUR draft here, then click Review my draft again."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="panel">
+    <form id="settings" class="scroll">
+      <h3>xAI API key</h3>
+      <p class="muted">Stored in macOS Keychain (service <code>grok-overlay</code>). Create one at console.x.ai. API usage is billed by xAI separately from a SuperGrok subscription.</p>
+      <div class="row"><input id="xai-key" type="password" placeholder="xai-…" autocomplete="off" /><button type="button" id="save-xai">Save</button><button type="button" id="del-xai" class="ghost">Remove</button></div>
+      <div id="xai-status" class="muted"></div>
+
+      <h3>Hotkey & mode</h3>
+      <label>Mode
+        <select id="mode">
+          <option value="overlay">Overlay chat (xAI API key)</option>
+          <option value="browser">Open grok.com in my browser (SuperGrok login)</option>
+          <option value="webview">grok.com in a floating app window</option>
+        </select>
+      </label>
+      <label>Hotkey <input id="hotkey" placeholder="CommandOrControl+G" /></label>
+      <label>Fallback hotkey <input id="fallback" placeholder="Control+Alt+G" /></label>
+      <label>Browser app (blank = default) <input id="browser-app" placeholder="Google Chrome" /></label>
+      <label class="check"><input type="checkbox" id="hide-dock" /> Hide Dock icon (menu-bar only, applies after restart)</label>
+
+      <h3>Model</h3>
+      <label>Model id <input id="model" placeholder="grok-4.7" /></label>
+      <label>API base URL <input id="api-base" placeholder="https://api.x.ai/v1" /></label>
+      <label>System prompt <textarea id="system-prompt" rows="5"></textarea></label>
+
+      <h3>Canvas LMS</h3>
+      <label>Canvas URL <input id="canvas-url" placeholder="https://canvas.txstate.edu" /></label>
+      <div class="row"><input id="canvas-token" type="password" placeholder="Canvas personal access token" autocomplete="off" /><button type="button" id="save-canvas">Save token</button><button type="button" id="del-canvas" class="ghost">Remove</button></div>
+      <div id="canvas-token-status" class="muted"></div>
+
+      <div class="row end"><span id="settings-status" class="muted"></span><button type="submit" class="primary">Save settings</button></div>
+    </form>
+  </section>
+
+  <script src="markdown.js"></script>
+  <script src="prompts.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
